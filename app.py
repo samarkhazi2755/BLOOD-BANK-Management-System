@@ -7,8 +7,8 @@ app = Flask(__name__)
 app.secret_key = 'your_secret_key_here_change_this_please_use_something_long_and_random'
 
 # Supabase configuration
-SUPABASE_URL = "https://jczbyclpowqujpfmmrhn.supabase.co"
-SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImpjemJ5Y2xwb3dxdWpwZm1tcmhuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzE1ODMyNTYsImV4cCI6MjA4NzE1OTI1Nn0.YhadeSI8xqeOCd8nKZcle8Wl0FtQkesvW1z8vEKdI20"
+SUPABASE_URL = "https:.supabase.co"
+SUPABASE_ANON_KEY = "0"
 supabase: Client = create_client(SUPABASE_URL, SUPABASE_ANON_KEY)    
 
 @app.route('/')
@@ -251,4 +251,5 @@ if __name__ == '__main__':
     # Register fulfill_request route
     from fulfill_request_route import fulfill_request
     app.add_url_rule('/admin/fulfill_request/<int:request_id>', view_func=fulfill_request, methods=['POST'])
+
     app.run(debug=True)
